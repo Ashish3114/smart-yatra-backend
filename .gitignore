@@ -1,0 +1,29 @@
+﻿# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Dependencies
+node_modules/
+
+# Frontend project - separate repository
+SmartYatraApp/
+
+# Local JSON data
+data/
+users.json
+reviews.json
+subscriptions.json
+
+# Backup files
+server-backup-*.js
+*.backup
+
+# Editor and operating system files
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*

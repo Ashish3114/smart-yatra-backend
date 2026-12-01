@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Smart Yatra | Vrindavan & Mathura Travel Assistant</title>
+  <meta name="description" content="Smart Yatra helps tourists explore temples, food, hotels, routes, weather, budgets and language translation in Vrindavan and Mathura.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="toast"></div>
+
+<header class="nav">
+  <a class="brand" href="#home"><span>🪷</span> Smart <b>Yatrta</b></a>
+  <nav>
+    <a href="#places">Places</a><a href="#food">Food</a><a href="#planner">Planner</a>
+    <a href="#translator">Translator</a><a href="#reviews">Reviews</a>
+  </nav>
+  <div class="nav-actions">
+    <span id="userBadge" class="user-badge hidden"></span>
+    <button id="authBtn" class="btn btn-outline">Login / Register</button>
+    <button id="logoutBtn" class="btn btn-dark hidden">Logout</button>
+  </div>
+</header>
+
+<main>
+<section id="home" class="hero">
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="eyebrow">VRINDAVAN • MATHURA • BRAJ</div>
+    <h1>Your Smart Guide to<br><span>Divine Braj</span></h1>
+    <p>Explore temples, local food, routes, weather, budgets and communicate confidently — all in one travel companion.</p>
+    <div class="hero-buttons">
+      <a href="#places" class="btn btn-primary">Explore Temples →</a>
+      <a href="#translator" class="btn btn-glass">🌐 Live Translator</a>
+    </div>
+    <div class="hero-mini"><span>✓ Tourist friendly</span><span>✓ English + Hindi</span><span>✓ Smart trip planning</span></div>
+  </div>
+</section>
+
+<section class="stats">
+  <div><strong>20+</strong><span>Popular Places</span></div><div><strong>24/7</strong><span>Travel Assistant</span></div>
+  <div><strong>2</strong><span>Languages</span></div><div><strong>₹</strong><span>Budget Planner</span></div>
+</section>
+
+<section id="places" class="section">
+  <div class="section-head"><div><span class="kicker">DISCOVER BRAJ</span><h2>Popular Temples & Places</h2></div><p>Hand-picked starting points for your Mathura–Vrindavan journey.</p></div>
+  <div id="placeGrid" class="card-grid"></div>
+</section>
+
+<section id="food" class="section alt">
+  <div class="section-head"><div><span class="kicker">TASTE OF BRAJ</span><h2>Nearby Food Options</h2></div><p>Quick ideas for Chinese, South Indian and North Indian food.</p></div>
+  <div class="food-grid">
+    <article class="food-card"><div class="food-icon">🥡</div><h3>Chinese</h3><p>Manchurian • Hakka Noodles • Fried Rice</p><span>Good for a quick meal</span></article>
+    <article class="food-card"><div class="food-icon">🥘</div><h3>South Indian</h3><p>Idli • Dosa • Vada • Rice Thali</p><span>Light & filling options</span></article>
+    <article class="food-card"><div class="food-icon">🫓</div><h3>North Indian</h3><p>Roti • Naan • Paratha • Kulcha</p><span>Classic local-style meals</span></article>
+  </div>
+</section>
+
+<section id="planner" class="section">
+  <div class="section-head"><div><span class="kicker">SMART PLANNER</span><h2>Route, Distance, Weather & Budget</h2></div><p>Useful trip information before you step out.</p></div>
+  <div class="planner-grid">
+    <div class="tool-card"><div class="tool-title">📍 Route & Distance</div>
+      <label>From<select id="fromPlace"></select></label><label>To<select id="toPlace"></select></label>
+      <button class="btn btn-primary full" id="routeBtn">Calculate Route</button><div id="routeResult" class="result"></div>
+    </div>
+    <div class="tool-card"><div class="tool-title">🌤️ Weather</div>
+      <p class="muted">Live weather for Vrindavan</p><button class="btn btn-outline full" id="weatherBtn">Check Current Weather</button><div id="weatherResult" class="result"></div>
+    </div>
+    <div class="tool-card"><div class="tool-title">💰 Approx. Trip Budget</div>
+      <label>Days<input id="days" type="number" min="1" value="2"></label>
+      <label>Travellers<input id="travellers" type="number" min="1" value="2"></label>
+      <label>Daily spend<select id="spend"><option value="1200">Budget — ₹1,200/person</option><option value="2200" selected>Comfort — ₹2,200/person</option><option value="4000">Premium — ₹4,000/person</option></select></label>
+      <button class="btn btn-primary full" id="budgetBtn">Calculate Budget</button><div id="budgetResult" class="result"></div>
+    </div>
+  </div>
+</section>
+
+<section id="translator" class="section translator-section">
+  <div class="translator-copy"><span class="kicker">TRAVEL WITHOUT LANGUAGE BARRIERS</span><h2>Live Language Translator</h2>
+    <p>Designed for international tourists who may speak English but need Hindi for local communication. Type or speak, translate, then play the Hindi audio.</p>
+    <div class="feature-list"><span>🎙️ Speech input</span><span>🔊 Hindi speech output</span><span>⚡ Quick travel phrases</span><span>📱 Mobile friendly</span></div>
+  </div>
+  <div class="translator-box">
+    <div class="lang-row"><span>English</span><span>→</span><span>Hindi</span></div>
+    <textarea id="translateInput" placeholder="Type or speak something, e.g. Where is Banke Bihari Temple?"></textarea>
+    <div class="trans-actions"><button id="micBtn" class="icon-btn" title="Speak">🎙️ Speak</button><button id="translateBtn" class="btn btn-primary">Translate →</button></div>
+    <div id="translateOutput" class="translation-output">हिंदी अनुवाद यहाँ दिखाई देगा…</div>
+    <button id="speakBtn" class="btn btn-outline full">🔊 Play Hindi Audio</button>
+    <div class="quick-phrases">
+      <button data-phrase="Where is the temple?">Where is the temple?</button><button data-phrase="How much does it cost?">How much does it cost?</button><button data-phrase="I need a taxi">I need a taxi</button><button data-phrase="Thank you">Thank you</button>
+    </div>
+    <small id="translatorStatus" class="muted"></small>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-head"><div><span class="kicker">TRAVEL SUPPORT</span><h2>Useful Services</h2></div></div>
+  <div class="services-grid">
+    <article><span>🏨</span><h3>Hotel Suggestions</h3><p>Compare stays around Vrindavan and Mathura before booking.</p><a href="https://www.google.com/maps/search/hotels+in+Vrindavan" target="_blank">Find Hotels ↗</a></article>
+    <article><span>🚕</span><h3>Auto / Cab Help</h3><p>Get a fair-price starting estimate and map directions for your destination.</p><a href="#planner">Plan Route →</a></article>
+    <article><span>🆘</span><h3>Emergency Help</h3><p>Police 112 • Ambulance 108 • Tourist Helpline 1363</p><a href="tel:112">Call Emergency 112</a></article>
+    <article><span>🗺️</span><h3>Temple Guide</h3><p>Save places you want to visit and build a simple route for your day.</p><a href="#places">Explore Places →</a></article>
+  </div>
+</section>
+
+<section id="reviews" class="section alt">
+  <div class="section-head"><div><span class="kicker">COMMUNITY</span><h2>Place Reviews</h2></div><button id="reviewBtn" class="btn btn-primary">Write a Review</button></div>
+  <div id="reviewsList" class="reviews-list"></div>
+</section>
+
+<section class="subscription">
+  <div><span class="kicker">SMART YATRA PLUS</span><h2>Make every trip easier.</h2><p>Save your travel preferences, access priority planning features and keep your trip organised.</p></div>
+  <div class="plans"><button class="plan" data-plan="basic"><b>Basic</b><strong>Free</strong><span>Trip planning • Reviews</span></button><button class="plan featured" data-plan="premium"><b>Premium</b><strong>₹199</strong><span>Plus translator • Priority support</span></button></div>
+</section>
+</main>
+
+<footer><div class="brand">🪷 Smart <b>Yatrta</b></div><p>Smart travel assistance for Mathura & Vrindavan.</p><span>© 2026 Smart Yatra</span></footer>
+
+<div id="authModal" class="modal hidden"><div class="modal-card"><button class="close" data-close="authModal">×</button><div class="tabs"><button class="tab active" data-tab="login">Login</button><button class="tab" data-tab="register">Register</button></div>
+  <form id="loginForm" class="auth-form"><h2>Welcome back</h2><input id="loginEmail" type="email" placeholder="Email address" required><input id="loginPassword" type="password" placeholder="Password" required><button class="btn btn-primary full">Login</button></form>
+  <form id="registerForm" class="auth-form hidden"><h2>Create your account</h2><input id="regName" placeholder="Full name" required><input id="regEmail" type="email" placeholder="Email address" required><input id="regPassword" type="password" minlength="6" placeholder="Password (6+ characters)" required><button class="btn btn-primary full">Create Account</button></form>
+  <p id="authMsg" class="form-msg"></p>
+</div></div>
+
+<div id="reviewModal" class="modal hidden"><div class="modal-card"><button class="close" data-close="reviewModal">×</button><h2>Share your experience</h2><form id="reviewForm" class="auth-form"><select id="reviewPlace" required></select><div class="stars"><label>Rating</label><select id="reviewRating"><option value="5">★★★★★ 5</option><option value="4">★★★★☆ 4</option><option value="3">★★★☆☆ 3</option><option value="2">★★☆☆☆ 2</option><option value="1">★☆☆☆☆ 1</option></select></div><textarea id="reviewComment" maxlength="500" placeholder="What did you like about this place?" required></textarea><button class="btn btn-primary full">Publish Review</button></form></div></div>
+
+<script src="app.js"></script>
+</body>
+</html>
